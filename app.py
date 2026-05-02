@@ -97,6 +97,13 @@ def reset_position_unlocked(playing=None):
     state["started_at"] = time.time()
 
 
+def seek_unlocked(offset):
+    if not state["playlist"]:
+        return
+    state["paused_at"] = max(0.0, current_position_unlocked() + offset)
+    state["started_at"] = time.time()
+
+
 def advance_track_unlocked(step=1):
     if not state["playlist"]:
         return
@@ -262,6 +269,12 @@ def admin_action():
             advance_track_unlocked(1)
         elif action == "previous":
             advance_track_unlocked(-1)
+        elif action == "seek":
+            try:
+                offset = float(data.get("offset", 0))
+            except (TypeError, ValueError):
+                return jsonify({"success": False, "error": "Invalid seek offset"}), 400
+            seek_unlocked(offset)
         elif action == "select":
             track_id = data.get("track_id")
             if track_id not in state["playlist"]:

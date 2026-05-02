@@ -130,6 +130,10 @@ document.querySelectorAll('[data-action]').forEach((button) => {
   button.addEventListener('click', () => sendAction(button.dataset.action));
 });
 
+document.querySelectorAll('[data-seek]').forEach((button) => {
+  button.addEventListener('click', () => sendAction('seek', { offset: Number(button.dataset.seek) }));
+});
+
 playlistElement.addEventListener('dragstart', (event) => {
   const item = event.target.closest('.playlist-item');
   if (!item) {
