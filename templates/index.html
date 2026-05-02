@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Radio</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="listener-page">
+  <main class="shell listener-shell">
+    <section class="hero-card">
+      <p class="eyebrow">Local Network Broadcast</p>
+      <div class="cover-wrap">
+        <img class="album-art" src="/static/default_cover.svg" alt="Album art">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+      </div>
+      <h1 id="track-title">Waiting for music</h1>
+      <p id="status-line" class="muted">Press tune in to join the room.</p>
+      <canvas id="waveform" aria-label="Animated waveform"></canvas>
+      <audio id="player" preload="auto"></audio>
+      <div class="controls centered-controls">
+        <button id="tune-button" class="primary-button" type="button">Tune In</button>
+        <button id="mute-button" class="ghost-button" type="button">Mute</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/listener.js"></script>
+</body>
+</html>

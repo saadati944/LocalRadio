@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radio Admin</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="admin-page">
+  <main class="shell admin-shell">
+    <section class="panel intro-panel">
+      <p class="eyebrow">Admin Console</p>
+      <h1>Broadcast Control</h1>
+      <p class="muted">Upload tracks, control playback, and reorder the shared listener queue.</p>
+      <div class="now-card">
+        <span class="label">Now playing</span>
+        <strong id="current-track">Nothing loaded</strong>
+        <span id="playback-state" class="status-pill">Stopped</span>
+      </div>
+      <div class="controls">
+        <button class="primary-button" data-action="play" type="button">Play</button>
+        <button class="ghost-button" data-action="pause" type="button">Pause</button>
+        <button class="ghost-button" data-action="previous" type="button">Previous</button>
+        <button class="ghost-button" data-action="next" type="button">Next</button>
+      </div>
+    </section>
+
+    <section class="panel upload-panel">
+      <h2>Upload Music</h2>
+      <p class="muted">Supported browser-friendly files: MP3, WAV, AAC, M4A, OGG, and FLAC.</p>
+      <label class="drop-zone" for="music-files">
+        <input id="music-files" type="file" accept="audio/*" multiple>
+        <span>Choose audio files</span>
+        <small id="file-summary">No files selected</small>
+      </label>
+      <button id="upload-button" class="primary-button full-button" type="button">Upload Selected</button>
+      <p id="upload-message" class="message"></p>
+    </section>
+
+    <section class="panel playlist-panel">
+      <div class="section-heading">
+        <div>
+          <h2>Playlist</h2>
+          <p class="muted">Drag tracks to change the shared order. Click a track to play it now.</p>
+        </div>
+        <div class="playlist-actions">
+          <button id="shuffle-button" class="ghost-button" type="button">Shuffle</button>
+          <button id="refresh-button" class="ghost-button" type="button">Refresh</button>
+        </div>
+      </div>
+      <ol id="playlist" class="playlist"></ol>
+    </section>
+  </main>
+
+  <script src="/static/admin.js"></script>
+</body>
+</html>
