@@ -1,5 +1,6 @@
 const playlistElement = document.getElementById('playlist');
 const currentTrackElement = document.getElementById('current-track');
+const playbackPositionElement = document.getElementById('playback-position');
 const playbackStateElement = document.getElementById('playback-state');
 const fileInput = document.getElementById('music-files');
 const fileSummary = document.getElementById('file-summary');
@@ -58,7 +59,21 @@ function renderPlaylist() {
     if (track.id === currentTrackId) {
       item.classList.add('active');
     }
-    item.innerHTML = `<span class="track-number">${index + 1}</span><span class="track-title">${track.title}</span><span class="drag-handle">Drag</span>`;
+    item.innerHTML = `<span class="track-number">${index + 1}</span><span class="track-title">${track.title}</span><span class="track-actions"></span>`;
+    const actions = item.querySelector('.track-actions');
+    if (track.id === currentTrackId) {
+      actions.innerHTML = '<span class="drag-handle">Playing</span>';
+    } else {
+      const deleteButton = document.createElement('button');
+      deleteButton.className = 'delete-track-button';
+      deleteButton.type = 'button';
+      deleteButton.textContent = 'Delete';
+      deleteButton.addEventListener('click', (event) => {
+        event.stopPropagation();
+        deleteTrack(track);
+      });
+      actions.appendChild(deleteButton);
+    }
     item.addEventListener('click', () => {
       if (suppressNextClick) {
         suppressNextClick = false;
@@ -82,7 +97,8 @@ async function loadStatus() {
 
   playlist = status.playlist || [];
   currentTrackId = status.track ? status.track.id : null;
-  currentTrackElement.textContent = status.track ? `${status.track.title} at ${formatPosition(status.position)}` : 'Nothing loaded';
+  currentTrackElement.textContent = status.track ? status.track.title : 'Nothing loaded';
+  playbackPositionElement.textContent = status.track ? formatPosition(status.position) : '0:00';
   playbackStateElement.textContent = status.playing ? 'Playing' : 'Paused';
   playbackStateElement.classList.toggle('is-playing', Boolean(status.playing));
   renderPlaylist();
@@ -98,12 +114,21 @@ async function sendAction(action, extra = {}) {
     playlist = payload.status.playlist || [];
     currentTrackId = payload.status.track ? payload.status.track.id : null;
     currentTrackElement.textContent = payload.status.track ? payload.status.track.title : 'Nothing loaded';
+    playbackPositionElement.textContent = payload.status.track ? formatPosition(payload.status.position) : '0:00';
     playbackStateElement.textContent = payload.status.playing ? 'Playing' : 'Paused';
     playbackStateElement.classList.toggle('is-playing', Boolean(payload.status.playing));
     renderPlaylist();
   } catch (error) {
     setMessage(error.message, true);
   }
+}
+
+async function deleteTrack(track) {
+  const confirmed = window.confirm(`Delete "${track.title}" from the Music folder? This cannot be undone.`);
+  if (!confirmed) {
+    return;
+  }
+  await sendAction('delete', { track_id: track.id });
 }
 
 async function saveReorder() {
@@ -207,4 +232,4 @@ refreshButton.addEventListener('click', loadStatus);
 shuffleButton.addEventListener('click', () => sendAction('shuffle'));
 
 loadStatus();
-setInterval(loadStatus, 3000);
+setInterval(loadStatus, 1000);

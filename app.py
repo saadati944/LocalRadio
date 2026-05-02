@@ -295,6 +295,24 @@ def admin_action():
             random.shuffle(upcoming_tracks)
             state["playlist"] = ([current_track] if current_track else []) + upcoming_tracks
             state["current_index"] = 0
+        elif action == "delete":
+            track_id = data.get("track_id")
+            current_track = state["playlist"][state["current_index"]] if state["playlist"] else None
+            if track_id == current_track:
+                return jsonify({"success": False, "error": "Cannot delete the currently playing track"}), 400
+            if track_id not in state["playlist"]:
+                return jsonify({"success": False, "error": "Unknown track"}), 400
+
+            safe_music_path(track_id).unlink()
+            state["playlist"] = [filename for filename in state["playlist"] if filename != track_id]
+            if current_track in state["playlist"]:
+                state["current_index"] = state["playlist"].index(current_track)
+            else:
+                state["current_index"] = 0
+            if not state["playlist"]:
+                state["playing"] = False
+                state["paused_at"] = 0.0
+                state["started_at"] = time.time()
         else:
             return jsonify({"success": False, "error": "Unknown action"}), 400
 

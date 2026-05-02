@@ -10,6 +10,7 @@ let currentTrackId = null;
 let tunedIn = false;
 let lastStatus = null;
 let endedTrackId = null;
+let waveformLevels = [];
 
 function resizeCanvas() {
   const ratio = window.devicePixelRatio || 1;
@@ -104,20 +105,28 @@ async function reportTrackEnded() {
 function drawWaveform() {
   requestAnimationFrame(drawWaveform);
   const width = canvas.clientWidth || 640;
-  const height = canvas.clientHeight || 150;
-  const bars = Math.max(32, Math.floor(width / 12));
+  const height = canvas.clientHeight || 110;
+  const bars = Math.max(24, Math.floor(width / 15));
   const gap = 4;
   const barWidth = width / bars - gap;
   const active = tunedIn && lastStatus && lastStatus.playing && !audio.paused;
+
+  while (waveformLevels.length < bars) {
+    waveformLevels.push(0.08 + Math.random() * 0.16);
+  }
+  if (waveformLevels.length > bars) {
+    waveformLevels = waveformLevels.slice(0, bars);
+  }
 
   context.clearRect(0, 0, width, height);
   context.fillStyle = 'rgba(255, 246, 216, 0.09)';
   context.fillRect(0, height / 2 - 1, width, 2);
 
   for (let index = 0; index < bars; index += 1) {
-    const wave = Math.sin(Date.now() / 190 + index * 0.55);
-    const randomLift = active ? Math.random() * 0.42 : 0.04;
-    const amplitude = active ? 0.18 + Math.abs(wave) * 0.42 + randomLift : 0.05;
+    const wave = Math.sin(Date.now() / 620 + index * 0.45);
+    const target = active ? 0.18 + Math.abs(wave) * 0.42 + Math.random() * 0.16 : 0.05;
+    waveformLevels[index] += (target - waveformLevels[index]) * 0.08;
+    const amplitude = waveformLevels[index];
     const barHeight = Math.max(6, height * Math.min(amplitude, 0.94));
     const x = index * (barWidth + gap);
     const y = (height - barHeight) / 2;
@@ -147,4 +156,4 @@ window.addEventListener('resize', resizeCanvas);
 resizeCanvas();
 drawWaveform();
 syncRadio();
-setInterval(syncRadio, 2000);
+setInterval(syncRadio, 1000);

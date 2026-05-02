@@ -49,9 +49,9 @@ button {
 }
 
 .shell {
-  width: min(1120px, calc(100% - 32px));
+  width: min(1040px, calc(100% - 32px));
   margin: 0 auto;
-  padding: 48px 0;
+  padding: 34px 0;
 }
 
 .listener-shell {
@@ -70,11 +70,24 @@ button {
 
 .hero-card {
   position: relative;
-  width: min(680px, 100%);
+  width: min(520px, 100%);
   overflow: hidden;
-  padding: 42px;
+  padding: 26px;
   text-align: center;
-  border-radius: 34px;
+  border-radius: 28px;
+}
+
+.listener-page .eyebrow {
+  font-size: 0.7rem;
+}
+
+.listener-page h1 {
+  font-size: clamp(1.45rem, 4.4vw, 2.55rem);
+  letter-spacing: -0.035em;
+}
+
+.listener-page .muted {
+  font-size: 0.92rem;
 }
 
 .hero-card::after,
@@ -111,11 +124,11 @@ h2 {
 }
 
 h1 {
-  font-size: clamp(2.45rem, 9vw, 5.4rem);
+  font-size: clamp(2rem, 6.5vw, 4rem);
 }
 
 h2 {
-  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-size: clamp(1.5rem, 4vw, 2.35rem);
 }
 
 .muted {
@@ -126,9 +139,9 @@ h2 {
 
 .cover-wrap {
   position: relative;
-  width: min(310px, 72vw);
-  height: min(310px, 72vw);
-  margin: 12px auto 30px;
+  width: min(220px, 58vw);
+  height: min(220px, 58vw);
+  margin: 6px auto 18px;
 }
 
 .album-art {
@@ -162,8 +175,8 @@ h2 {
 
 #waveform {
   width: 100%;
-  height: 150px;
-  margin: 26px 0;
+  height: 110px;
+  margin: 20px 0;
   border: 1px solid rgba(19, 37, 44, 0.14);
   border-radius: 22px;
   background: rgba(9, 35, 42, 0.9);
@@ -224,15 +237,15 @@ h2 {
 .admin-shell {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(310px, 0.95fr);
-  gap: 22px;
+  gap: 18px;
   align-items: start;
 }
 
 .panel {
   position: relative;
   overflow: hidden;
-  padding: 28px;
-  border-radius: 28px;
+  padding: 22px;
+  border-radius: 24px;
 }
 
 .intro-panel,
@@ -247,8 +260,8 @@ h2 {
 .now-card {
   display: grid;
   gap: 8px;
-  margin: 28px 0;
-  padding: 18px;
+  margin: 20px 0;
+  padding: 14px;
   border: 1px solid var(--line);
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.42);
@@ -283,11 +296,22 @@ h2 {
   background: rgba(57, 169, 150, 0.24);
 }
 
+.status-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.position-pill {
+  background: rgba(247, 200, 95, 0.32);
+}
+
 .drop-zone {
   display: grid;
   gap: 8px;
-  margin: 20px 0 14px;
-  padding: 24px;
+  margin: 16px 0 12px;
+  padding: 18px;
   border: 2px dashed rgba(19, 37, 44, 0.22);
   border-radius: 22px;
   cursor: pointer;
@@ -372,7 +396,8 @@ h2 {
 }
 
 .track-number,
-.drag-handle {
+.drag-handle,
+.delete-track-button {
   color: var(--muted);
   font-family: 'Trebuchet MS', Verdana, sans-serif;
   font-size: 0.82rem;
@@ -385,6 +410,24 @@ h2 {
   font-weight: 800;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.track-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.delete-track-button {
+  padding: 8px 10px;
+  border: 1px solid rgba(181, 54, 31, 0.22);
+  border-radius: 999px;
+  color: #b5361f;
+  background: rgba(181, 54, 31, 0.08);
+  cursor: pointer;
+}
+
+.delete-track-button:hover {
+  background: rgba(181, 54, 31, 0.16);
 }
 
 @keyframes spin {
@@ -401,8 +444,8 @@ h2 {
 
   .hero-card,
   .panel {
-    padding: 22px;
-    border-radius: 24px;
+    padding: 18px;
+    border-radius: 20px;
   }
 
   .admin-shell {
